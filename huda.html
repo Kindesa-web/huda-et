@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUDA — Hikma for Universal Digital Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<style>
+/* ============================================================
+   STEP 3 — DESIGN SYSTEM: CSS Variables, Typography, Colors
+   ============================================================ */
+:root {
+  --clr-bg: #07080d;
+  --clr-surface: #0f1117;
+  --clr-surface2: #181c27;
+  --clr-border: rgba(255,255,255,0.07);
+  --clr-text: #e8eaf2;
+  --clr-muted: #7c8099;
+  --clr-accent: #4f8ef7;
+  --clr-accent2: #7c3aed;
+  --clr-accent3: #06d6a0;
+  --clr-gold: #f59e0b;
+  --clr-danger: #ef4444;
+
+  --gradient-hero: linear-gradient(135deg, #0a0f1e 0%, #0d1535 50%, #07080d 100%);
+  --gradient-accent: linear-gradient(135deg, #4f8ef7 0%, #7c3aed 100%);
+  --gradient-card: linear-gradient(145deg, #0f1117, #181c27);
+
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.75rem;
+  --text-5xl: 3.75rem;
+  --text-6xl: 5rem;
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+  --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;
+  --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
+  --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+
+  --radius-sm: 6px; --radius-md: 12px; --radius-lg: 20px; --radius-xl: 32px;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.5);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.6);
+  --shadow-accent: 0 8px 32px rgba(79,142,247,0.25);
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+  --nav-h: 72px;
+}
+
+[data-theme="light"] {
+  --clr-bg: #f5f6fa;
+  --clr-surface: #ffffff;
+  --clr-surface2: #eef0f8;
+  --clr-border: rgba(0,0,0,0.08);
+  --clr-text: #12151f;
+  --clr-muted: #5a6080;
+  --gradient-hero: linear-gradient(135deg, #dde8ff 0%, #e8d5ff 50%, #f5f6fa 100%);
+  --gradient-card: linear-gradient(145deg, #fff, #f0f2ff);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.1);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.12);
+}
+
+/* ============================================================
+   STEP 4 — GLOBAL STYLES: Reset, Scrolling, Grid
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background var(--transition), color var(--transition);
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: inherit; border: none; outline: none; }
+input, textarea, select { font-family: inherit; outline: none; border: none; }
+ul { list-style: none; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-6); }
+.container--wide { max-width: 1400px; margin: 0 auto; padding: 0 var(--space-6); }
+.section { padding: var(--space-24) 0; }
+.section--sm { padding: var(--space-16) 0; }
+
+/* Grid utilities */
+.grid { display: grid; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); gap: var(--space-8); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); gap: var(--space-6); }
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.gap-2 { gap: var(--space-2); } .gap-4 { gap: var(--space-4); } .gap-6 { gap: var(--space-6); }
+
+/* Typography */
+h1,h2,h3,h4,h5 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; }
+.display { font-size: var(--text-6xl); font-weight: 800; }
+.section-label {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  color: var(--clr-accent); text-transform: uppercase; letter-spacing: 0.12em;
+  background: rgba(79,142,247,0.08); border: 1px solid rgba(79,142,247,0.2);
+  padding: var(--space-1) var(--space-3); border-radius: 100px; margin-bottom: var(--space-4);
+}
+.section-title { font-size: var(--text-4xl); margin-bottom: var(--space-4); }
+.section-sub { font-size: var(--text-lg); color: var(--clr-muted); max-width: 600px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: 0.75rem 1.75rem; border-radius: var(--radius-md);
+  font-family: var(--font-display); font-size: var(--text-sm); font-weight: 600;
+  transition: all var(--transition); cursor: pointer; border: none;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--gradient-accent); color: #fff;
+  box-shadow: var(--shadow-accent);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(79,142,247,0.4); }
+.btn-outline {
+  background: transparent; color: var(--clr-text);
+  border: 1.5px solid var(--clr-border);
+}
+.btn-outline:hover { border-color: var(--clr-accent); color: var(--clr-accent); background: rgba(79,142,247,0.06); }
+.btn-ghost { background: transparent; color: var(--clr-muted); padding: var(--space-2) var(--space-4); }
+.btn-ghost:hover { color: var(--clr-accent); }
+
+/* Cards */
+.card {
+  background: var(--gradient-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all var(--transition);
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(79,142,247,0.2); }
+
+/* Badge */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 100px;
+  font-size: var(--text-xs); font-weight: 600; font-family: var(--font-mono);
+}
+.badge-blue { background: rgba(79,142,247,0.15); color: var(--clr-accent); }
+.badge-green { background: rgba(6,214,160,0.15); color: var(--clr-accent3); }
+.badge-purple { background: rgba(124,58,237,0.15); color: #a78bfa; }
+.badge-gold { background: rgba(245,158,11,0.15); color: var(--clr-gold); }
+
+/* ============================================================
+   STEP 18 — ANIMATIONS
+   ============================================================ */
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(3deg); }
+}
+@keyframes float2 {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(15px) rotate(-3deg); }
+}
+@keyframes pulse-glow {
+  0%,100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes slide-in-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gradient-shift {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes bar-fill { from { width: 0; } to { width: var(--w); } }
+
+/* ============================================================
+   STEP 5 — NAVBAR
+   ============================================================ */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--nav-h);
+  background: rgba(7,8,13,0.8);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--clr-border);
+  transition: all var(--transition);
+}
+[data-theme="light"] .navbar { background: rgba(245,246,250,0.85); }
+.navbar.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
+.nav-inner { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; }
+.nav-logo {
+  display: flex; align-items: center; gap: var(--space-3);
+  font-family: var(--font-display); font-size: var(--text-xl); font-weight: 800;
+}
+.nav-logo-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--gradient-accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 900; color: #fff;
+}
+.nav-links { display: flex; align-items: center; gap: var(--space-1); }
+.nav-links a {
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm);
+  font-size: var(--text-sm); font-weight: 500; color: var(--clr-muted);
+  transition: all var(--transition);
+}
+.nav-links a:hover, .nav-links a.active { color: var(--clr-text); background: var(--clr-surface2); }
+.nav-actions { display: flex; align-items: center; gap: var(--space-3); }
+.theme-toggle {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--clr-surface2); border: 1px solid var(--clr-border);
+  font-size: 18px; transition: all var(--transition); cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--clr-accent); transform: rotate(15deg); }
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  width: 44px; height: 44px; align-items: center; justify-content: center;
+  background: var(--clr-surface2); border-radius: var(--radius-sm);
+  border: 1px solid var(--clr-border); cursor: pointer;
+}
+.hamburger span {
+  display: block; width: 20px; height: 2px;
+  background: var(--clr-text); border-radius: 2px;
+  transition: all var(--transition);
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mobile-menu {
+  display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
+  background: var(--clr-surface); border-bottom: 1px solid var(--clr-border);
+  padding: var(--space-6); z-index: 999;
+  flex-direction: column; gap: var(--space-2);
+  animation: slide-in-up 0.2s ease;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm);
+  font-weight: 500; color: var(--clr-muted); transition: all var(--transition);
+}
+.mobile-menu a:hover { background: var(--clr-surface2); color: var(--clr-text); }
+
+/* ============================================================
+   STEP 6 — HERO SECTION
+   ============================================================ */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  background: var(--gradient-hero);
+  position: relative; overflow: hidden; padding-top: var(--nav-h);
+}
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+}
+.hero-blob {
+  position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.15;
+  animation: pulse-glow 6s ease-in-out infinite;
+}
+.hero-blob-1 { width: 600px; height: 600px; background: #4f8ef7; top: -200px; left: -200px; animation-delay: 0s; }
+.hero-blob-2 { width: 400px; height: 400px; background: #7c3aed; bottom: -100px; right: 10%; animation-delay: 2s; }
+.hero-blob-3 { width: 300px; height: 300px; background: #06d6a0; top: 30%; right: 20%; animation-delay: 4s; }
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(79,142,247,0.04) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(79,142,247,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-16); align-items: center; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  background: rgba(79,142,247,0.1); border: 1px solid rgba(79,142,247,0.25);
+  padding: var(--space-2) var(--space-4); border-radius: 100px;
+  font-size: var(--text-sm); color: var(--clr-accent); margin-bottom: var(--space-6);
+  animation: slide-in-up 0.6s ease both;
+}
+.hero-tag-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--clr-accent3); animation: pulse-glow 2s infinite; }
+.hero-title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800;
+  line-height: 1.08; margin-bottom: var(--space-6);
+  animation: slide-in-up 0.6s 0.1s ease both;
+}
+.hero-title .gradient-text {
+  background: var(--gradient-accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+}
+.hero-desc { font-size: var(--text-lg); color: var(--clr-muted); margin-bottom: var(--space-8); max-width: 500px; animation: slide-in-up 0.6s 0.2s ease both; }
+.hero-actions { display: flex; gap: var(--space-4); flex-wrap: wrap; animation: slide-in-up 0.6s 0.3s ease both; }
+.hero-stats { display: flex; gap: var(--space-8); margin-top: var(--space-10); animation: slide-in-up 0.6s 0.4s ease both; }
+.hero-stat-num { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 800; color: var(--clr-text); }
+.hero-stat-label { font-size: var(--text-xs); color: var(--clr-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.hero-visual { display: flex; align-items: center; justify-content: center; position: relative; animation: slide-in-up 0.6s 0.2s ease both; }
+.hero-card-main {
+  background: var(--clr-surface); border: 1px solid var(--clr-border);
+  border-radius: var(--radius-xl); padding: var(--space-8);
+  width: 100%; max-width: 380px;
+  box-shadow: var(--shadow-lg), 0 0 60px rgba(79,142,247,0.1);
+  animation: float 6s ease-in-out infinite;
+}
+.hero-card-icon { width: 56px; height: 56px; border-radius: var(--radius-md); margin-bottom: var(--space-4); display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.hero-card-title { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; margin-bottom: var(--space-2); }
+.hero-card-sub { font-size: var(--text-sm); color: var(--clr-muted); margin-bottom: var(--space-6); }
+.hero-progress-bar { height: 6px; background: var(--clr-surface2); border-radius: 100px; overflow: hidden; margin-bottom: var(--space-2); }
+.hero-progress-fill { height: 100%; border-radius: 100px; background: var(--gradient-accent); }
+.hero-floating-1 {
+  position: absolute; top: -20px; right: -20px;
+  background: var(--clr-surface); border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md); padding: var(--space-3) var(--space-4);
+  box-shadow: var(--shadow-md); animation: float2 5s ease-in-out infinite;
+  display: flex; align-items: center; gap: var(--space-2);
+  font-size: var(--text-sm); font-weight: 600;
+}
+.hero-floating-2 {
+  position: absolute; bottom: -10px; left: -30px;
+  background: var(--clr-surface); border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md); padding: var(--space-3) var(--space-4);
+  box-shadow: var(--shadow-md); animation: float 7s ease-in-out infinite 1s;
+  font-size: var(--text-sm);
+}
+
+/* ============================================================
+   STEP 7 — TRUSTED BRANDS (TICKER)
+   ============================================================ */
+.brands { padding: var(--space-10) 0; border-top: 1px solid var(--clr-border); border-bottom: 1px solid var(--clr-border); background: var(--clr-surface); overflow: hidden; }
+.brands-label { text-align: center; font-size: var(--text-sm); color: var(--clr-muted); margin-bottom: var(--space-6); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; }
+.brands-ticker { display: flex; overflow: hidden; position: relative; }
+.brands-ticker::before, .brands-ticker::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 120px; z-index: 2;
+}
+.brands-ticker::before { left: 0; background: linear-gradient(to right, var(--clr-surface), transparent); }
+.brands-ticker::after { right: 0; background: linear-gradient(to left, var(--clr-surface), transparent); }
+.brands-track { display: flex; gap: var(--space-12); animation: ticker 25s linear infinite; white-space: nowrap; }
+.brand-item {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700;
+  color: var(--clr-muted); opacity: 0.6; transition: opacity var(--transition);
+  flex-shrink: 0;
+}
+.brand-item:hover { opacity: 1; }
+.brand-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* ============================================================
+   STEP 8 & 9 — FEATURED COURSES + FILTER
+   ============================================================ */
+.courses-filters {
+  display: flex; flex-wrap: wrap; gap: var(--space-3);
+  margin-bottom: var(--space-10); align-items: center;
+}
+.filter-group { display: flex; gap: var(--space-2); }
+.filter-btn {
+  padding: var(--space-2) var(--space-4); border-radius: 100px;
+  font-size: var(--text-sm); font-weight: 500;
+  background: var(--clr-surface2); border: 1px solid var(--clr-border);
+  color: var(--clr-muted); transition: all var(--transition); cursor: pointer;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--gradient-accent); color: #fff; border-color: transparent;
+}
+.search-box {
+  display: flex; align-items: center; gap: var(--space-2);
+  background: var(--clr-surface2); border: 1px solid var(--clr-border);
+  border-radius: 100px; padding: var(--space-2) var(--space-4);
+  flex: 1; max-width: 280px; transition: border-color var(--transition);
+}
+.search-box:focus-within { border-color: var(--clr-accent); }
+.search-box input {
+  background: transparent; color: var(--clr-text); font-size: var(--text-sm); flex: 1;
+}
+.search-box input::placeholder { color: var(--clr-muted); }
+.courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: var(--space-6); }
+.course-card { display: flex; flex-direction: column; cursor: pointer; }
+.course-thumb {
+  position: relative; aspect-ratio: 16/10; overflow: hidden;
+  background: var(--clr-surface2);
+}
+.course-thumb-bg {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; transition: transform 0.4s ease;
+}
+.course-card:hover .course-thumb-bg { transform: scale(1.1); }
+.course-thumb-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+}
+.course-body { padding: var(--space-5); flex: 1; display: flex; flex-direction: column; }
+.course-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3); }
+.course-title { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700; margin-bottom: var(--space-2); line-height: 1.3; }
+.course-instructor { font-size: var(--text-sm); color: var(--clr-muted); margin-bottom: var(--space-4); }
+.course-stats { display: flex; gap: var(--space-4); font-size: var(--text-xs); color: var(--clr-muted); margin-bottom: var(--space-4); flex-wrap: wrap; }
+.course-stat { display: flex; align-items: center; gap: 4px; }
+.course-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: var(--space-4); border-top: 1px solid var(--clr-border); }
+.course-price { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 800; color: var(--clr-accent); }
+.course-price-old { font-size: var(--text-sm); color: var(--clr-muted); text-decoration: line-through; margin-left: var(--space-2); }
+.stars { color: var(--clr-gold); font-size: var(--text-xs); letter-spacing: 1px; }
+
+/* ============================================================
+   STEP 10 — WHY CHOOSE HUDA
+   ============================================================ */
+.why-huda { background: var(--clr-surface); }
+.features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: var(--space-6); }
+.feature-card {
+  padding: var(--space-8); border-radius: var(--radius-lg);
+  border: 1px solid var(--clr-border); background: var(--clr-bg);
+  transition: all var(--transition); position: relative; overflow: hidden;
+}
+.feature-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--gradient-accent); transform: scaleX(0); transform-origin: left;
+  transition: transform var(--transition);
+}
+.feature-card:hover::before { transform: scaleX(1); }
+.feature-card:hover { border-color: rgba(79,142,247,0.2); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.feature-icon {
+  width: 56px; height: 56px; border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; margin-bottom: var(--space-5);
+}
+.feature-title { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; margin-bottom: var(--space-3); }
+.feature-desc { font-size: var(--text-sm); color: var(--clr-muted); line-height: 1.7; }
+
+/* ============================================================
+   STEP 11 — TESTIMONIALS
+   ============================================================ */
+.testimonials { overflow: hidden; }
+.testimonials-track-wrap { position: relative; }
+.testimonials-track { display: flex; gap: var(--space-6); transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); }
+.testimonial-card {
+  min-width: calc(33.333% - var(--space-4)); padding: var(--space-8);
+  background: var(--gradient-card); border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg); flex-shrink: 0;
+}
+.testimonial-quote { font-size: 3rem; line-height: 1; color: var(--clr-accent); font-family: serif; margin-bottom: var(--space-4); }
+.testimonial-text { font-size: var(--text-base); color: var(--clr-muted); line-height: 1.8; margin-bottom: var(--space-6); }
+.testimonial-author { display: flex; align-items: center; gap: var(--space-3); }
+.testimonial-avatar {
+  width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-size: 20px;
+  background: var(--gradient-accent); color: #fff; font-family: var(--font-display); font-weight: 700;
+}
+.testimonial-name { font-family: var(--font-display); font-size: var(--text-base); font-weight: 700; }
+.testimonial-role { font-size: var(--text-sm); color: var(--clr-muted); }
+.testimonials-nav { display: flex; align-items: center; justify-content: center; gap: var(--space-4); margin-top: var(--space-10); }
+.testi-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1.5px solid var(--clr-border); background: var(--clr-surface);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; cursor: pointer; transition: all var(--transition);
+  color: var(--clr-text);
+}
+.testi-btn:hover { border-color: var(--clr-accent); color: var(--clr-accent); }
+.testi-dots { display: flex; gap: var(--space-2); }
+.testi-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--clr-border); cursor: pointer; transition: all var(--transition); }
+.testi-dot.active { width: 24px; border-radius: 4px; background: var(--clr-accent); }
+
+/* ============================================================
+   STEP 12 — VIDEO PREVIEW
+   ============================================================ */
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: var(--space-6); }
+.video-card { border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; position: relative; }
+.video-thumb {
+  aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; position: relative; transition: transform 0.4s ease;
+}
+.video-card:hover .video-thumb { transform: scale(1.03); }
+.video-play-btn {
+  position: absolute; width: 60px; height: 60px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); backdrop-filter: blur(10px);
+  border: 2px solid rgba(255,255,255,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: #fff; transition: all var(--transition);
+  z-index: 2;
+}
+.video-card:hover .video-play-btn { background: var(--gradient-accent); border-color: transparent; transform: scale(1.1); }
+.video-info { padding: var(--space-4) var(--space-5); background: var(--clr-surface2); border: 1px solid var(--clr-border); border-top: none; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.video-title { font-family: var(--font-display); font-size: var(--text-base); font-weight: 700; margin-bottom: var(--space-1); }
+.video-meta { font-size: var(--text-xs); color: var(--clr-muted); }
+
+/* Modal */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px); z-index: 2000;
+  align-items: center; justify-content: center;
+}
+.modal-overlay.open { display: flex; animation: fade-in 0.2s ease; }
+.modal-box {
+  background: var(--clr-surface); border: 1px solid var(--clr-border);
+  border-radius: var(--radius-xl); padding: var(--space-8); max-width: 700px; width: 90%;
+  position: relative; animation: slide-in-up 0.3s ease;
+}
+.modal-close {
+  position: absolute; top: var(--space-4); right: var(--space-4);
+  width: 36px; height: 36px; border-radius: 50%; background: var(--clr-surface2);
+  border: 1px solid var(--clr-border); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 18px; transition: all var(--transition); color: var(--clr-text);
+}
+.modal-close:hover { background: var(--clr-danger); border-color: var(--clr-danger); color: #fff; }
+.modal-video { width: 100%; aspect-ratio: 16/9; background: var(--clr-surface2); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 5rem; margin-bottom: var(--space-4); }
+
+/* ============================================================
+   STEP 16 — DASHBOARD
+   ============================================================ */
+.dashboard-section { background: var(--clr-surface); }
+.dashboard-wrap { display: grid; grid-template-columns: 260px 1fr; gap: var(--space-8); align-items: start; }
+.sidebar {
+  background: var(--clr-bg); border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg); padding: var(--space-6); position: sticky; top: calc(var(--nav-h) + 20px);
+}
+.sidebar-user { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-6); padding-bottom: var(--space-6); border-bottom: 1px solid var(--clr-border); }
+.sidebar-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--gradient-accent); display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); color: #fff;
+}
+.sidebar-name { font-family: var(--font-display); font-weight: 700; font-size: var(--text-base); }
+.sidebar-role { font-size: var(--text-xs); color: var(--clr-muted); }
+.sidebar-menu { display: flex; flex-direction: column; gap: var(--space-1); }
+.sidebar-link {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius-md);
+  font-size: var(--text-sm); font-weight: 500; color: var(--clr-muted);
+  transition: all var(--transition); cursor: pointer;
+}
+.sidebar-link:hover, .sidebar-link.active {
+  background: rgba(79,142,247,0.1); color: var(--clr-accent);
+}
+.dashboard-main { display: flex; flex-direction: column; gap: var(--space-6); }
+.dash-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--space-4); }
+.dash-stat-card {
+  background: var(--clr-bg); border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg); padding: var(--space-5);
+}
+.dash-stat-label { font-size: var(--text-xs); color: var(--clr-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: var(--space-2); }
+.dash-stat-num { font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 800; margin-bottom: var(--space-1); }
+.dash-stat-change { font-size: var(--text-xs); color: var(--clr-accent3); }
+.dash-courses-title { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; margin-bottom: var(--space-4); }
+.dash-course-item {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-4); border-radius: var(--radius-md);
+  border: 1px solid var(--clr-border); background: var(--clr-bg);
+  transition: all var(--transition); cursor: pointer;
+}
+.dash-course-item:hover { border-color: rgba(79,142,247,0.3); transform: translateX(4px); }
+.dash-course-icon { width: 48px; height: 48px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.dash-course-info { flex: 1; }
+.dash-course-name { font-family: var(--font-display); font-weight: 700; font-size: var(--text-base); margin-bottom: 4px; }
+.dash-course-prog { font-size: var(--text-xs); color: var(--clr-muted); }
+.dash-prog-bar { height: 4px; background: var(--clr-surface2); border-radius: 100px; margin-top: var(--space-2); overflow: hidden; }
+.dash-prog-fill { height: 100%; border-radius: 100px; background: var(--gradient-accent); }
+.certs-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: var(--space-4); }
+.cert-card {
+  padding: var(--space-5); border-radius: var(--radius-md);
+  border: 1px solid var(--clr-border); background: var(--clr-bg);
+  display: flex; align-items: center; gap: var(--space-3);
+}
+.cert-icon { font-size: 32px; }
+.cert-name { font-family: var(--font-display); font-weight: 700; font-size: var(--text-sm); }
+.cert-date { font-size: var(--text-xs); color: var(--clr-muted); }
+
+/* ============================================================
+   STEP 15 — AUTH UI
+   ============================================================ */
+.auth-section { background: var(--clr-surface); }
+.auth-tabs { display: flex; border-bottom: 1px solid var(--clr-border); margin-bottom: var(--space-8); }
+.auth-tab {
+  padding: var(--space-3) var(--space-6); font-family: var(--font-display); font-weight: 700;
+  font-size: var(--text-base); color: var(--clr-muted); cursor: pointer;
+  border-bottom: 2px solid transparent; transition: all var(--transition);
+}
+.auth-tab.active { color: var(--clr-accent); border-bottom-color: var(--clr-accent); }
+.auth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); align-items: center; }
+.auth-visual { display: flex; flex-direction: column; gap: var(--space-6); }
+.auth-visual-card {
+  padding: var(--space-6); border-radius: var(--radius-lg);
+  border: 1px solid var(--clr-border); background: var(--clr-bg);
+}
+.auth-form-wrap {
+  background: var(--clr-bg); border: 1px solid var(--clr-border);
+  border-radius: var(--radius-xl); padding: var(--space-8);
+}
+.auth-form-title { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 800; margin-bottom: var(--space-2); }
+.auth-form-sub { font-size: var(--text-sm); color: var(--clr-muted); margin-bottom: var(--space-6); }
+.form-group { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4); }
+.form-label { font-size: var(--text-sm); font-weight: 600; color: var(--clr-text); }
+.form-input {
+  background: var(--clr-surface2); border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-md); padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm); color: var(--clr-text);
+  transition: all var(--transition);
+}
+.form-input:focus { border-color: var(--clr-accent); background: var(--clr-surface); }
+.form-input.error { border-color: var(--clr-danger); }
+.form-error { font-size: var(--text-xs); color: var(--clr-danger); margin-top: -var(--space-2); display: none; }
+.form-error.show { display: block; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.auth-panel { display: none; }
+.auth-panel.active { display: block; animation: slide-in-up 0.3s ease; }
+
+/* ============================================================
+   STEP 17 — CONTACT
+   ============================================================ */
+.contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--space-12); align-items: start; }
+.contact-info { display: flex; flex-direction: column; gap: var(--space-6); }
+.contact-item { display: flex; align-items: flex-start; gap: var(--space-4); }
+.contact-icon {
+  width: 48px; height: 48px; border-radius: var(--radius-md);
+  background: rgba(79,142,247,0.1); border: 1px solid rgba(79,142,247,0.2);
+  display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+}
+.contact-label { font-family: var(--font-display); font-weight: 700; margin-bottom: 4px; }
+.contact-val { font-size: var(--text-sm); color: var(--clr-muted); }
+.contact-form-wrap { background: var(--clr-surface2); border: 1px solid var(--clr-border); border-radius: var(--radius-xl); padding: var(--space-8); }
+.contact-success {
+  display: none; padding: var(--space-4); border-radius: var(--radius-md);
+  background: rgba(6,214,160,0.1); border: 1px solid rgba(6,214,160,0.3);
+  color: var(--clr-accent3); font-size: var(--text-sm); font-weight: 500;
+  margin-top: var(--space-4); align-items: center; gap: var(--space-2);
+}
+.contact-success.show { display: flex; animation: slide-in-up 0.3s ease; }
+textarea.form-input { resize: vertical; min-height: 120px; }
+
+/* ============================================================
+   STEP 13 — FOOTER
+   ============================================================ */
+.footer { background: var(--clr-surface); border-top: 1px solid var(--clr-border); padding: var(--space-16) 0 var(--space-8); }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--space-12); margin-bottom: var(--space-12); }
+.footer-brand { max-width: 300px; }
+.footer-brand-logo { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-display); font-size: var(--text-xl); font-weight: 800; margin-bottom: var(--space-4); }
+.footer-desc { font-size: var(--text-sm); color: var(--clr-muted); line-height: 1.8; margin-bottom: var(--space-6); }
+.footer-newsletter { display: flex; gap: var(--space-2); }
+.footer-newsletter input {
+  flex: 1; background: var(--clr-surface2); border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md); padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm); color: var(--clr-text);
+}
+.footer-newsletter input::placeholder { color: var(--clr-muted); }
+.footer-newsletter input:focus { border-color: var(--clr-accent); }
+.footer-col-title { font-family: var(--font-display); font-weight: 700; margin-bottom: var(--space-5); font-size: var(--text-base); }
+.footer-links { display: flex; flex-direction: column; gap: var(--space-3); }
+.footer-links a { font-size: var(--text-sm); color: var(--clr-muted); transition: color var(--transition); }
+.footer-links a:hover { color: var(--clr-accent); }
+.footer-socials { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+.social-btn {
+  width: 38px; height: 38px; border-radius: var(--radius-sm);
+  background: var(--clr-surface2); border: 1px solid var(--clr-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; transition: all var(--transition); cursor: pointer; color: var(--clr-muted);
+}
+.social-btn:hover { background: var(--gradient-accent); border-color: transparent; color: #fff; transform: translateY(-2px); }
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: var(--space-8); border-top: 1px solid var(--clr-border); flex-wrap: wrap; gap: var(--space-4); }
+.footer-copy { font-size: var(--text-sm); color: var(--clr-muted); }
+.footer-copy span { color: var(--clr-accent); }
+
+/* ============================================================
+   STEP 19 — RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .hero-desc { margin: 0 auto var(--space-8); }
+  .hero-actions { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .hero-visual { margin-top: var(--space-8); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+  .dashboard-wrap { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .auth-grid { grid-template-columns: 1fr; }
+  .auth-visual { display: none; }
+}
+@media (max-width: 768px) {
+  :root { --text-6xl: 3rem; --text-5xl: 2.5rem; --text-4xl: 2rem; }
+  .nav-links, .nav-actions .btn { display: none; }
+  .hamburger { display: flex; }
+  .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+  .testimonial-card { min-width: calc(100% - var(--space-4)); }
+  .dash-stats { grid-template-columns: 1fr; }
+  .certs-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .grid-3, .grid-4, .grid-2 { grid-template-columns: 1fr; }
+  .hero-floating-1, .hero-floating-2 { display: none; }
+  .section { padding: var(--space-16) 0; }
+}
+
+/* ============================================================
+   MISC UI
+   ============================================================ */
+.text-center { text-align: center; }
+.text-gradient { background: var(--gradient-accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.divider { height: 1px; background: var(--clr-border); margin: var(--space-8) 0; }
+.notification {
+  position: fixed; bottom: var(--space-6); right: var(--space-6); z-index: 3000;
+  background: var(--clr-surface); border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md); padding: var(--space-4) var(--space-5);
+  display: flex; align-items: center; gap: var(--space-3);
+  font-size: var(--text-sm); box-shadow: var(--shadow-lg);
+  transform: translateY(100px); opacity: 0; transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  max-width: 320px;
+}
+.notification.show { transform: translateY(0); opacity: 1; }
+.notif-icon { font-size: 20px; }
+
+/* Loading skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, var(--clr-surface2) 25%, var(--clr-border) 50%, var(--clr-surface2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* Scroll to top */
+.scroll-top {
+  position: fixed; bottom: var(--space-6); left: var(--space-6); z-index: 999;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--gradient-accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; cursor: pointer; box-shadow: var(--shadow-accent);
+  opacity: 0; pointer-events: none; transition: all var(--transition);
+}
+.scroll-top.show { opacity: 1; pointer-events: all; }
+.scroll-top:hover { transform: translateY(-4px); }
+
+/* Section header */
+.section-header { margin-bottom: var(--space-12); }
+.section-header.center { text-align: center; }
+.section-header.center .section-sub { margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     STEP 5 — NAVBAR
+     ============================================================ -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">H</div>
+        HUDA
+      </a>
+      <div class="nav-links">
+        <a href="#courses" class="active">Courses</a>
+        <a href="#why-huda">Why HUDA</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+        <a href="#auth" class="btn btn-outline" style="display:none" id="navLoginBtn">Log In</a>
+        <a href="#auth" class="btn btn-primary">Get Started</a>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#courses">Courses</a>
+  <a href="#why-huda">Why HUDA</a>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#testimonials">Reviews</a>
+  <a href="#auth">Log In</a>
+  <a href="#auth" class="btn btn-primary" style="width:fit-content;margin-top:8px">Get Started</a>
+</div>
+
+<!-- ============================================================
+     STEP 6 — HERO SECTION
+     ============================================================ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-blob hero-blob-3"></div>
+  </div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span class="hero-tag-dot"></span>
+          AI-Powered Learning Platform — v2.0
+        </div>
+        <h1 class="hero-title">
+          Master the <span class="gradient-text">Future</span> of Technology
+        </h1>
+        <p class="hero-desc">HUDA gives you world-class AI, Python, JavaScript, and Full Stack education — built for the next generation of digital innovators.</p>
+        <div class="hero-actions">
+          <a href="#courses" class="btn btn-primary">
+            🚀 Explore Courses
+          </a>
+          <a href="#dashboard" class="btn btn-outline">
+            📊 View Dashboard
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">12K+</div>
+            <div class="hero-stat-label">Students</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">48</div>
+            <div class="hero-stat-label">Courses</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">4.9★</div>
+            <div class="hero-stat-label">Rating</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-main">
+          <div class="hero-card-icon" style="background:rgba(79,142,247,0.15)">🤖</div>
+          <div class="hero-card-title">AI & Machine Learning</div>
+          <div class="hero-card-sub">Neural Networks · Deep Learning · LLMs</div>
+          <div style="display:flex;justify-content:space-between;font-size:var(--text-xs);color:var(--clr-muted);margin-bottom:6px">
+            <span>Your Progress</span><span style="color:var(--clr-accent);font-weight:700">68%</span>
+          </div>
+          <div class="hero-progress-bar"><div class="hero-progress-fill" style="width:68%"></div></div>
+          <div style="display:flex;gap:var(--space-2);margin-top:var(--space-5);flex-wrap:wrap">
+            <span class="badge badge-blue">🧠 NLP</span>
+            <span class="badge badge-purple">🔮 PyTorch</span>
+            <span class="badge badge-green">✅ Active</span>
+          </div>
+        </div>
+        <div class="hero-floating-1">🏆 <span style="color:var(--clr-accent3)">Certificate Earned!</span></div>
+        <div class="hero-floating-2" style="font-size:var(--text-xs);line-height:1.6">
+          <div style="font-weight:700;margin-bottom:2px">🔥 Trending Now</div>
+          <div style="color:var(--clr-muted)">Full Stack Dev · 2.4K enrolled</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STEP 7 — TRUSTED BRANDS
+     ============================================================ -->
+<section class="brands">
+  <p class="brands-label">Trusted by learners from</p>
+  <div class="brands-ticker">
+    <div class="brands-track" id="brandsTrack">
+      <div class="brand-item"><span class="brand-dot" style="background:#4f8ef7"></span>Google</div>
+      <div class="brand-item"><span class="brand-dot" style="background:#06d6a0"></span>Microsoft</div>
+      <div class="brand-item"><span class="brand-dot" style="background:#f59e0b"></span>Amazon</div>
+      <div class="brand-item"><span class="brand-dot" style="background:#7c3aed"></span>Meta</div>
+      <div class="brand-item"><span class="brand-dot" style="background:#ef4444"></span>Netflix</div>
+      <div class="brand-item"><span class="brand-dot" style="background:#4f8ef7"></span>OpenAI</div>
+      <div class="brand-item"><span class="brand-dot" style="background:#06d6a0"></span>Anthropic</div>
+      <div class="brand-item"><span class="brand-dot" style="background:#f59e0b"></span>Stripe</div>
+      <div class="brand-item"><span class="brand-dot" style="background:#7c3aed"></span>Vercel</div>
+      <div class="brand-item"><span class="brand-dot" style="background:#4f8ef7"></span>GitHub</div>
+      <!-- Duplicate for seamless loop -->
+      <div class="brand-item"><span class="brand-dot" style="background:#4f8ef7"></span>Google</div>
+      <div class="brand-item"><span class="brand-dot" style="background:#06d6a0"></span>Microsoft</div>
+      <div class="brand-item"><span class="brand-dot" style="background:#f59e0b"></span>Amazon</div>
+      <div class="brand-item"><span class="brand-dot" style="background:#7c3aed"></span>Meta</div>
+      <div class="brand-item"><span class="brand-dot" style="background:#ef4444"></span>Netflix</div>
+      <div class="brand-item"><span class="brand-dot" style="background:#4f8ef7"></span>OpenAI</div>
+      <div class="brand-item"><span class="brand-dot" style="background:#06d6a0"></span>Anthropic</div>
+      <div class="brand-item"><span class="brand-dot" style="background:#f59e0b"></span>Stripe</div>
+      <div class="brand-item"><span class="brand-dot" style="background:#7c3aed"></span>Vercel</div>
+      <div class="brand-item"><span class="brand-dot" style="background:#4f8ef7"></span>GitHub</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STEP 8 & 9 — COURSES + FILTER
+     ============================================================ -->
+<section class="section" id="courses">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-label">⚡ Curriculum</span>
+      <h2 class="section-title">Featured Courses</h2>
+      <p class="section-sub">Expertly crafted paths from beginner to expert — updated every month.</p>
+    </div>
+    <div class="courses-filters" data-aos="fade-up" data-aos-delay="100">
+      <div class="filter-group" id="categoryFilters">
+        <button class="filter-btn active" data-cat="all">All</button>
+        <button class="filter-btn" data-cat="ai">AI & ML</button>
+        <button class="filter-btn" data-cat="python">Python</button>
+        <button class="filter-btn" data-cat="javascript">JavaScript</button>
+        <button class="filter-btn" data-cat="fullstack">Full Stack</button>
+      </div>
+      <div style="flex:1"></div>
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="courseSearch" placeholder="Search courses...">
+      </div>
+      <div class="filter-group" id="levelFilters">
+        <button class="filter-btn active" data-level="all">All Levels</button>
+        <button class="filter-btn" data-level="beginner">Beginner</button>
+        <button class="filter-btn" data-level="advanced">Advanced</button>
+      </div>
+    </div>
+    <div class="courses-grid" id="coursesGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STEP 10 — WHY CHOOSE HUDA
+     ============================================================ -->
+<section class="section why-huda" id="why-huda">
+  <div class="container">
+    <div class="section-header center" data-aos="fade-up">
+      <span class="section-label">💡 Our Edge</span>
+      <h2 class="section-title">Why Choose <span class="text-gradient">HUDA</span></h2>
+      <p class="section-sub">Everything you need to go from zero to job-ready in record time.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="feature-icon" style="background:rgba(79,142,247,0.15)">🤖</div>
+        <h3 class="feature-title">AI-Powered Learning</h3>
+        <p class="feature-desc">Personalized study paths adapt to your pace, style, and goals using our advanced AI recommendation engine.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="feature-icon" style="background:rgba(6,214,160,0.15)">🎓</div>
+        <h3 class="feature-title">Expert Instructors</h3>
+        <p class="feature-desc">Learn from engineers at top companies who bring real production experience, not just theory.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="feature-icon" style="background:rgba(124,58,237,0.15)">🏗️</div>
+        <h3 class="feature-title">Real-World Projects</h3>
+        <p class="feature-desc">Build portfolio-worthy apps from day one. Every course ends with a project you can ship.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="feature-icon" style="background:rgba(245,158,11,0.15)">🏆</div>
+        <h3 class="feature-title">Verified Certificates</h3>
+        <p class="feature-desc">Earn blockchain-verified credentials recognized by leading tech companies worldwide.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="320">
+        <div class="feature-icon" style="background:rgba(239,68,68,0.15)">🌐</div>
+        <h3 class="feature-title">Global Community</h3>
+        <p class="feature-desc">Join 12,000+ students in Discord, live sessions, hackathons, and peer code reviews.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+        <div class="feature-icon" style="background:rgba(79,142,247,0.15)">♾️</div>
+        <h3 class="feature-title">Lifetime Access</h3>
+        <p class="feature-desc">Pay once, access forever. All future updates, new chapters, and bonus content included.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STEP 11 — TESTIMONIALS
+     ============================================================ -->
+<section class="section testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-label">❤️ Student Love</span>
+      <h2 class="section-title">What Graduates Say</h2>
+    </div>
+    <div class="testimonials-track-wrap" data-aos="fade-up" data-aos-delay="100">
+      <div class="testimonials-track" id="testiTrack"></div>
+    </div>
+    <div class="testimonials-nav">
+      <button class="testi-btn" id="testiPrev">←</button>
+      <div class="testi-dots" id="testiDots"></div>
+      <button class="testi-btn" id="testiNext">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STEP 12 — VIDEO PREVIEW
+     ============================================================ -->
+<section class="section" style="background:var(--clr-surface)" id="videos">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-label">🎬 Previews</span>
+      <h2 class="section-title">See It Before You Buy</h2>
+      <p class="section-sub">Get a taste of our teaching style with free preview lessons.</p>
+    </div>
+    <div class="video-grid" id="videoGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STEP 16 — DASHBOARD
+     ============================================================ -->
+<section class="section dashboard-section" id="dashboard">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-label">📊 Student Dashboard</span>
+      <h2 class="section-title">Your Learning Hub</h2>
+      <p class="section-sub">Track progress, access courses, and download certificates in one place.</p>
+    </div>
+    <div class="dashboard-wrap" data-aos="fade-up" data-aos-delay="100">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">A</div>
+          <div>
+            <div class="sidebar-name">Ahmed K.</div>
+            <div class="sidebar-role">Full Stack Student</div>
+          </div>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-link active">📚 My Courses</div>
+          <div class="sidebar-link">📈 Progress</div>
+          <div class="sidebar-link">🏆 Certificates</div>
+          <div class="sidebar-link">🤖 AI Tutor</div>
+          <div class="sidebar-link">💬 Community</div>
+          <div class="sidebar-link">⚙️ Settings</div>
+        </div>
+      </div>
+      <!-- Main -->
+      <div class="dashboard-main">
+        <div class="dash-stats">
+          <div class="dash-stat-card">
+            <div class="dash-stat-label">Hours Learned</div>
+            <div class="dash-stat-num" style="color:var(--clr-accent)">142</div>
+            <div class="dash-stat-change">↑ +12 this week</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-label">Courses Enrolled</div>
+            <div class="dash-stat-num" style="color:var(--clr-accent2)">4</div>
+            <div class="dash-stat-change">↑ 2 in progress</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-label">Streak</div>
+            <div class="dash-stat-num" style="color:var(--clr-gold)">🔥 21</div>
+            <div class="dash-stat-change">days in a row!</div>
+          </div>
+        </div>
+        <div>
+          <div class="dash-courses-title">In Progress</div>
+          <div style="display:flex;flex-direction:column;gap:var(--space-3)">
+            <div class="dash-course-item">
+              <div class="dash-course-icon" style="background:rgba(79,142,247,0.15)">🐍</div>
+              <div class="dash-course-info">
+                <div class="dash-course-name">Python for AI & Data Science</div>
+                <div class="dash-course-prog">24 of 38 lessons · 63%</div>
+                <div class="dash-prog-bar"><div class="dash-prog-fill" style="width:63%"></div></div>
+              </div>
+              <span class="badge badge-blue">Continue →</span>
+            </div>
+            <div class="dash-course-item">
+              <div class="dash-course-icon" style="background:rgba(245,158,11,0.15)">⚡</div>
+              <div class="dash-course-info">
+                <div class="dash-course-name">JavaScript: Zero to Hero</div>
+                <div class="dash-course-prog">11 of 44 lessons · 25%</div>
+                <div class="dash-prog-bar"><div class="dash-prog-fill" style="width:25%;background:linear-gradient(to right,#f59e0b,#ef4444)"></div></div>
+              </div>
+              <span class="badge badge-gold">Continue →</span>
+            </div>
+            <div class="dash-course-item">
+              <div class="dash-course-icon" style="background:rgba(124,58,237,0.15)">🌐</div>
+              <div class="dash-course-info">
+                <div class="dash-course-name">Full Stack: React + Node.js</div>
+                <div class="dash-course-prog">5 of 52 lessons · 10%</div>
+                <div class="dash-prog-bar"><div class="dash-prog-fill" style="width:10%;background:linear-gradient(to right,#7c3aed,#4f8ef7)"></div></div>
+              </div>
+              <span class="badge badge-purple">Continue →</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="dash-courses-title">🏅 My Certificates</div>
+          <div class="certs-grid">
+            <div class="cert-card">
+              <div class="cert-icon">🏅</div>
+              <div><div class="cert-name">Python Fundamentals</div><div class="cert-date">Issued Jan 2025</div></div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-icon">🏅</div>
+              <div><div class="cert-name">AI Essentials</div><div class="cert-date">Issued Mar 2025</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STEP 15 — AUTH UI
+     ============================================================ -->
+<section class="section auth-section" id="auth">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-label">🔐 Access</span>
+      <h2 class="section-title">Join HUDA Today</h2>
+    </div>
+    <div class="auth-grid" data-aos="fade-up" data-aos-delay="100">
+      <div class="auth-visual">
+        <div class="auth-visual-card">
+          <div style="font-size:2.5rem;margin-bottom:var(--space-3)">🚀</div>
+          <h3 style="font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:var(--space-3)">Start Your Journey</h3>
+          <p style="color:var(--clr-muted);font-size:var(--text-sm);line-height:1.8">Join 12,000+ students mastering AI, Python, JavaScript and Full Stack development with HUDA.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:var(--space-3)">
+          <div style="display:flex;align-items:center;gap:var(--space-3);font-size:var(--text-sm)"><span style="color:var(--clr-accent3)">✅</span> Free trial — no credit card needed</div>
+          <div style="display:flex;align-items:center;gap:var(--space-3);font-size:var(--text-sm)"><span style="color:var(--clr-accent3)">✅</span> Lifetime access after purchase</div>
+          <div style="display:flex;align-items:center;gap:var(--space-3);font-size:var(--text-sm)"><span style="color:var(--clr-accent3)">✅</span> Verified certificates</div>
+          <div style="display:flex;align-items:center;gap:var(--space-3);font-size:var(--text-sm)"><span style="color:var(--clr-accent3)">✅</span> AI-powered tutoring</div>
+        </div>
+      </div>
+      <div class="auth-form-wrap">
+        <div class="auth-tabs">
+          <div class="auth-tab active" data-panel="login">Log In</div>
+          <div class="auth-tab" data-panel="register">Register</div>
+          <div class="auth-tab" data-panel="forgot">Forgot Password</div>
+        </div>
+        <!-- Login -->
+        <div class="auth-panel active" id="panel-login">
+          <h3 class="auth-form-title">Welcome back 👋</h3>
+          <p class="auth-form-sub">Enter your details to continue learning.</p>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" id="loginEmail" placeholder="you@email.com">
+            <span class="form-error" id="loginEmailErr">Please enter a valid email.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" id="loginPass" placeholder="••••••••">
+            <span class="form-error" id="loginPassErr">Password must be at least 6 characters.</span>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:var(--space-2)" onclick="handleLogin()">Log In →</button>
+        </div>
+        <!-- Register -->
+        <div class="auth-panel" id="panel-register">
+          <h3 class="auth-form-title">Create account ✨</h3>
+          <p class="auth-form-sub">Start your free trial today.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <input type="text" class="form-input" id="regFirst" placeholder="Ahmed">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input type="text" class="form-input" id="regLast" placeholder="Khalid">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" id="regEmail" placeholder="you@email.com">
+            <span class="form-error" id="regEmailErr">Please enter a valid email.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" id="regPass" placeholder="Min. 8 characters">
+            <span class="form-error" id="regPassErr">Password must be at least 8 characters.</span>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:var(--space-2)" onclick="handleRegister()">Create Account →</button>
+        </div>
+        <!-- Forgot -->
+        <div class="auth-panel" id="panel-forgot">
+          <h3 class="auth-form-title">Reset Password 🔑</h3>
+          <p class="auth-form-sub">Enter your email and we'll send you reset instructions.</p>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" id="forgotEmail" placeholder="you@email.com">
+            <span class="form-error" id="forgotEmailErr">Please enter a valid email.</span>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:var(--space-2)" onclick="handleForgot()">Send Reset Link →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STEP 17 — CONTACT
+     ============================================================ -->
+<section class="section" style="background:var(--clr-surface)" id="contact">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-label">📬 Contact</span>
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-sub">Have a question? Our team replies within 24 hours.</p>
+    </div>
+    <div class="contact-grid" data-aos="fade-up" data-aos-delay="100">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div><div class="contact-label">Email</div><div class="contact-val">hello@huda.academy</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div><div class="contact-label">Discord</div><div class="contact-val">discord.gg/huda</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌍</div>
+          <div><div class="contact-label">Location</div><div class="contact-val">Remote — Worldwide</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⏰</div>
+          <div><div class="contact-label">Support Hours</div><div class="contact-val">Sun–Thu, 9am–6pm (GMT+3)</div></div>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <h3 style="font-family:var(--font-display);font-size:var(--text-xl);font-weight:700;margin-bottom:var(--space-6)">Send a Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" id="contactName" placeholder="Ahmed Khalid">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" id="contactEmail" placeholder="you@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <input type="text" class="form-input" id="contactSubject" placeholder="Question about AI course...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-input" id="contactMessage" placeholder="Tell us how we can help..."></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="handleContact()">Send Message 📨</button>
+        <div class="contact-success" id="contactSuccess">
+          <span>✅</span> Message sent! We'll reply within 24 hours.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STEP 13 — FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-logo">
+          <div class="nav-logo-icon">H</div>
+          HUDA Academy
+        </div>
+        <p class="footer-desc">The most advanced AI-powered digital education platform — built to transform ambitious learners into world-class developers.</p>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="Get weekly updates..." id="newsletterEmail">
+          <button class="btn btn-primary" onclick="handleNewsletter()" style="padding:var(--space-3) var(--space-5)">→</button>
+        </div>
+        <div class="footer-socials" style="margin-top:var(--space-5)">
+          <div class="social-btn" title="Twitter">𝕏</div>
+          <div class="social-btn" title="GitHub">⌨</div>
+          <div class="social-btn" title="Discord">💬</div>
+          <div class="social-btn" title="YouTube">▶</div>
+          <div class="social-btn" title="LinkedIn">in</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Platform</div>
+        <div class="footer-links">
+          <a href="#courses">Browse Courses</a>
+          <a href="#dashboard">Dashboard</a>
+          <a href="#auth">Sign Up</a>
+          <a href="#">Pricing</a>
+          <a href="#">Certificates</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Topics</div>
+        <div class="footer-links">
+          <a href="#">AI & Machine Learning</a>
+          <a href="#">Python</a>
+          <a href="#">JavaScript</a>
+          <a href="#">Full Stack Dev</a>
+          <a href="#">Data Science</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="#">About HUDA</a>
+          <a href="#contact">Contact</a>
+          <a href="#">Blog</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 <span>HUDA — Hikma for Universal Digital Academy</span>. All rights reserved.</p>
+      <p class="footer-copy">Built with ❤️ for the next generation of developers</p>
+    </div>
+  </div>
+</footer>
+
+<!-- VIDEO MODAL -->
+<div class="modal-overlay" id="videoModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-video" id="modalVideoContent"></div>
+    <h3 style="font-family:var(--font-display);margin-bottom:var(--space-2)" id="modalVideoTitle"></h3>
+    <p style="color:var(--clr-muted);font-size:var(--text-sm)" id="modalVideoDesc"></p>
+  </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notification">
+  <span class="notif-icon" id="notifIcon"></span>
+  <span id="notifText"></span>
+</div>
+
+<!-- SCROLL TO TOP -->
+<div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const COURSES = [
+  { id:1, title:'Python for AI & Data Science', cat:'python', level:'beginner', instructor:'Dr. Sara Malik', rating:4.9, students:3420, duration:'38h', price:49, oldPrice:129, emoji:'🐍', color:'#3776ab', tags:['beginner','python'] },
+  { id:2, title:'Machine Learning A–Z', cat:'ai', level:'advanced', instructor:'Prof. Omar Nasser', rating:4.8, students:2890, duration:'52h', price:69, oldPrice:149, emoji:'🤖', color:'#ff6b35', tags:['advanced','ai'] },
+  { id:3, title:'JavaScript: Zero to Hero', cat:'javascript', level:'beginner', instructor:'Layla Ahmed', rating:4.9, students:5120, duration:'44h', price:39, oldPrice:99, emoji:'⚡', color:'#f7df1e', tags:['beginner','javascript'] },
+  { id:4, title:'Full Stack: React + Node.js', cat:'fullstack', level:'advanced', instructor:'Karim El-Sayed', rating:4.7, students:1980, duration:'64h', price:89, oldPrice:199, emoji:'🌐', color:'#61dbfb', tags:['advanced','fullstack'] },
+  { id:5, title:'Deep Learning with PyTorch', cat:'ai', level:'advanced', instructor:'Dr. Nadia Farouk', rating:4.9, students:1450, duration:'46h', price:79, oldPrice:169, emoji:'🧠', color:'#ee4c2c', tags:['advanced','ai'] },
+  { id:6, title:'Next.js & TypeScript Mastery', cat:'fullstack', level:'advanced', instructor:'Yusuf Okonkwo', rating:4.8, students:2100, duration:'36h', price:59, oldPrice:139, emoji:'▲', color:'#000', tags:['advanced','fullstack'] },
+  { id:7, title:'Python Automation & Scripting', cat:'python', level:'beginner', instructor:'Amira Hassan', rating:4.7, students:3800, duration:'28h', price:29, oldPrice:79, emoji:'🔧', color:'#ffd43b', tags:['beginner','python'] },
+  { id:8, title:'Data Visualization with D3.js', cat:'javascript', level:'advanced', instructor:'Rahim Chowdhury', rating:4.6, students:890, duration:'24h', price:49, oldPrice:109, emoji:'📊', color:'#f68020', tags:['advanced','javascript'] },
+];
+
+const TESTIMONIALS = [
+  { name:'Fatima Al-Rashid', role:'Data Scientist @ Google', text:'HUDA completely changed my trajectory. The AI course went from theory to real production pipelines — I got hired within 3 months of finishing.', init:'F', rating:5 },
+  { name:'James Oduya', role:'Full Stack Dev @ Stripe', text:'The best investment I made. The projects you build are portfolio-ready from day one. Instructors respond in hours — it feels like a real mentorship.', init:'J', rating:5 },
+  { name:'Mariam Yusuf', role:'ML Engineer @ Microsoft', text:'I tried Coursera, Udemy, YouTube... HUDA is on a completely different level. The curriculum is sharp, modern, and actually teaches you to think like an engineer.', init:'M', rating:5 },
+  { name:'Ahmed Karimi', role:'Freelance Dev', text:'Landed my first $5k contract after completing the JavaScript and Full Stack tracks. The community is incredible — people genuinely help each other.', init:'A', rating:5 },
+  { name:'Nour El-Sayed', role:'Python Developer', text:'The Python for AI course is the most comprehensive I have ever taken. Dr. Sara explains concepts that usually take semesters in a way that clicks in hours.', init:'N', rating:5 },
+  { name:'Kwame Asante', role:'React Developer @ Meta', text:'I went from zero to landing a React role at Meta in 8 months using HUDA. The Full Stack curriculum is production-level, not toy projects.', init:'K', rating:5 },
+];
+
+const VIDEOS = [
+  { title:'Intro to Neural Networks', desc:'How deep learning actually works — visually explained.', emoji:'🧠', bg:'linear-gradient(135deg,#667eea,#764ba2)', duration:'14 min' },
+  { title:'Python in 30 Minutes', desc:'Get productive with Python from absolute scratch.', emoji:'🐍', bg:'linear-gradient(135deg,#3776ab,#ffd43b)', duration:'30 min' },
+  { title:'Build a REST API with Node', desc:'Full working API with auth, database, and deployment.', emoji:'⚙️', bg:'linear-gradient(135deg,#6fd655,#2a9d8f)', duration:'45 min' },
+  { title:'React Hooks Deep Dive', desc:'useState, useEffect, useContext — truly mastered.', emoji:'⚛️', bg:'linear-gradient(135deg,#61dbfb,#0a0f1e)', duration:'28 min' },
+];
+
+/* ============================================================
+   STEP 9 — DYNAMIC COURSE RENDERING + FILTER
+   ============================================================ */
+let activeCat = 'all', activeLevel = 'all', searchQuery = '';
+
+function renderCourses() {
+  const grid = document.getElementById('coursesGrid');
+  const filtered = COURSES.filter(c => {
+    const catMatch = activeCat === 'all' || c.cat === activeCat;
+    const levelMatch = activeLevel === 'all' || c.level === activeLevel;
+    const searchMatch = !searchQuery || c.title.toLowerCase().includes(searchQuery) || c.instructor.toLowerCase().includes(searchQuery);
+    return catMatch && levelMatch && searchMatch;
+  });
+  if (!filtered.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:var(--space-16);color:var(--clr-muted)">😢 No courses match your filters. <a href="#" onclick="resetFilters()" style="color:var(--clr-accent)">Clear filters</a></div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map(c => `
+    <div class="card course-card" data-aos="fade-up">
+      <div class="course-thumb">
+        <div class="course-thumb-bg" style="background:linear-gradient(135deg,${c.color}33,${c.color}11)">
+          <span style="font-size:3.5rem">${c.emoji}</span>
+        </div>
+        <div class="course-thumb-overlay"></div>
+        <div style="position:absolute;bottom:var(--space-3);left:var(--space-3)">
+          <span class="badge ${c.level==='beginner'?'badge-green':'badge-purple'}">${c.level}</span>
+        </div>
+      </div>
+      <div class="course-body">
+        <div class="course-meta">
+          <span class="badge badge-blue">${c.cat.toUpperCase()}</span>
+          <span class="stars">${'★'.repeat(Math.floor(c.rating))}${c.rating%1?'½':''}</span>
+        </div>
+        <h3 class="course-title">${c.title}</h3>
+        <div class="course-instructor">👤 ${c.instructor}</div>
+        <div class="course-stats">
+          <span class="course-stat">⭐ ${c.rating}</span>
+          <span class="course-stat">👥 ${c.students.toLocaleString()} students</span>
+          <span class="course-stat">⏱ ${c.duration}</span>
+        </div>
+        <div class="course-footer">
+          <div>
+            <span class="course-price">$${c.price}</span>
+            <span class="course-price-old">$${c.oldPrice}</span>
+          </div>
+          <button class="btn btn-primary" style="padding:var(--space-2) var(--space-4);font-size:var(--text-xs)" onclick="showNotif('✅','Added to cart: ${c.title}')">Enroll Now</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function resetFilters() {
+  activeCat = 'all'; activeLevel = 'all'; searchQuery = '';
+  document.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+  document.querySelectorAll('[data-level]').forEach(b => b.classList.toggle('active', b.dataset.level === 'all'));
+  document.getElementById('courseSearch').value = '';
+  renderCourses();
+}
+
+document.getElementById('categoryFilters').addEventListener('click', e => {
+  const btn = e.target.closest('[data-cat]');
+  if (!btn) return;
+  activeCat = btn.dataset.cat;
+  document.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('active', b === btn));
+  renderCourses();
+});
+document.getElementById('levelFilters').addEventListener('click', e => {
+  const btn = e.target.closest('[data-level]');
+  if (!btn) return;
+  activeLevel = btn.dataset.level;
+  document.querySelectorAll('[data-level]').forEach(b => b.classList.toggle('active', b === btn));
+  renderCourses();
+});
+document.getElementById('courseSearch').addEventListener('input', e => {
+  searchQuery = e.target.value.toLowerCase();
+  renderCourses();
+});
+
+/* ============================================================
+   STEP 11 — TESTIMONIALS SLIDER
+   ============================================================ */
+let testiIdx = 0;
+let testiAuto;
+
+function renderTestimonials() {
+  const track = document.getElementById('testiTrack');
+  const dots = document.getElementById('testiDots');
+  track.innerHTML = TESTIMONIALS.map(t => `
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">${t.text}</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">${t.init}</div>
+        <div>
+          <div class="testimonial-name">${t.name}</div>
+          <div class="testimonial-role">${t.role}</div>
+        </div>
+        <div style="margin-left:auto;color:var(--clr-gold);font-size:var(--text-sm)">${'★'.repeat(t.rating)}</div>
+      </div>
+    </div>
+  `).join('');
+  const perPage = window.innerWidth < 768 ? 1 : window.innerWidth < 1024 ? 2 : 3;
+  const pages = Math.ceil(TESTIMONIALS.length / perPage);
+  dots.innerHTML = Array.from({length: pages}, (_, i) => `<div class="testi-dot${i===0?' active':''}" data-i="${i}"></div>`).join('');
+  dots.querySelectorAll('.testi-dot').forEach(d => d.addEventListener('click', () => goTesti(+d.dataset.i)));
+}
+
+function goTesti(idx) {
+  const perPage = window.innerWidth < 768 ? 1 : window.innerWidth < 1024 ? 2 : 3;
+  const pages = Math.ceil(TESTIMONIALS.length / perPage);
+  testiIdx = ((idx % pages) + pages) % pages;
+  const cardW = document.querySelector('.testimonial-card')?.offsetWidth || 0;
+  const gap = 24;
+  document.getElementById('testiTrack').style.transform = `translateX(-${testiIdx * (cardW + gap) * perPage}px)`;
+  document.querySelectorAll('.testi-dot').forEach((d,i) => d.classList.toggle('active', i === testiIdx));
+}
+
+document.getElementById('testiPrev').addEventListener('click', () => { goTesti(testiIdx - 1); resetAutoTesti(); });
+document.getElementById('testiNext').addEventListener('click', () => { goTesti(testiIdx + 1); resetAutoTesti(); });
+function resetAutoTesti() { clearInterval(testiAuto); testiAuto = setInterval(() => goTesti(testiIdx + 1), 5000); }
+
+/* ============================================================
+   STEP 12 — VIDEO GRID
+   ============================================================ */
+function renderVideos() {
+  document.getElementById('videoGrid').innerHTML = VIDEOS.map((v,i) => `
+    <div class="card video-card" onclick="openModal(${i})" data-aos="fade-up" data-aos-delay="${i*80}">
+      <div class="video-thumb" style="background:${v.bg}">
+        <span>${v.emoji}</span>
+        <div class="video-play-btn">▶</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">${v.title}</div>
+        <div class="video-meta">Free Preview · ${v.duration}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openModal(i) {
+  const v = VIDEOS[i];
+  document.getElementById('modalVideoContent').textContent = v.emoji;
+  document.getElementById('modalVideoContent').style.background = v.bg;
+  document.getElementById('modalVideoTitle').textContent = v.title;
+  document.getElementById('modalVideoDesc').textContent = v.desc + ' — ' + v.duration;
+  document.getElementById('videoModal').classList.add('open');
+}
+function closeModal() { document.getElementById('videoModal').classList.remove('open'); }
+document.getElementById('videoModal').addEventListener('click', e => { if (e.target === document.getElementById('videoModal')) closeModal(); });
+
+/* ============================================================
+   STEP 14 — DARK MODE
+   ============================================================ */
+const themeToggle = document.getElementById('themeToggle');
+function setTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  localStorage.setItem('huda-theme', t);
+  themeToggle.textContent = t === 'dark' ? '🌙' : '☀️';
+}
+themeToggle.addEventListener('click', () => {
+  setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+// Init from localStorage
+const saved = localStorage.getItem('huda-theme');
+if (saved) setTheme(saved);
+
+/* ============================================================
+   STEP 5 — NAVBAR LOGIC
+   ============================================================ */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400);
+});
+
+/* ============================================================
+   STEP 15 — AUTH LOGIC
+   ============================================================ */
+document.querySelectorAll('.auth-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.auth-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
+  });
+});
+
+function validateEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+
+function handleLogin() {
+  let ok = true;
+  const email = document.getElementById('loginEmail').value;
+  const pass = document.getElementById('loginPass').value;
+  const eErr = document.getElementById('loginEmailErr');
+  const pErr = document.getElementById('loginPassErr');
+  eErr.classList.toggle('show', !validateEmail(email));
+  pErr.classList.toggle('show', pass.length < 6);
+  document.getElementById('loginEmail').classList.toggle('error', !validateEmail(email));
+  document.getElementById('loginPass').classList.toggle('error', pass.length < 6);
+  if (!validateEmail(email) || pass.length < 6) return;
+  showNotif('✅', 'Logged in successfully! Welcome back.');
+}
+
+function handleRegister() {
+  const email = document.getElementById('regEmail').value;
+  const pass = document.getElementById('regPass').value;
+  document.getElementById('regEmailErr').classList.toggle('show', !validateEmail(email));
+  document.getElementById('regPassErr').classList.toggle('show', pass.length < 8);
+  document.getElementById('regEmail').classList.toggle('error', !validateEmail(email));
+  document.getElementById('regPass').classList.toggle('error', pass.length < 8);
+  if (!validateEmail(email) || pass.length < 8) return;
+  showNotif('🎉', 'Account created! Check your email to verify.');
+}
+
+function handleForgot() {
+  const email = document.getElementById('forgotEmail').value;
+  document.getElementById('forgotEmailErr').classList.toggle('show', !validateEmail(email));
+  document.getElementById('forgotEmail').classList.toggle('error', !validateEmail(email));
+  if (!validateEmail(email)) return;
+  showNotif('📧', 'Reset link sent to ' + email);
+}
+
+/* ============================================================
+   STEP 17 — CONTACT
+   ============================================================ */
+function handleContact() {
+  const name = document.getElementById('contactName').value.trim();
+  const email = document.getElementById('contactEmail').value.trim();
+  const msg = document.getElementById('contactMessage').value.trim();
+  if (!name || !validateEmail(email) || !msg) {
+    showNotif('⚠️', 'Please fill in all required fields.');
+    return;
+  }
+  document.getElementById('contactSuccess').classList.add('show');
+  setTimeout(() => document.getElementById('contactSuccess').classList.remove('show'), 5000);
+  document.getElementById('contactName').value = '';
+  document.getElementById('contactEmail').value = '';
+  document.getElementById('contactSubject').value = '';
+  document.getElementById('contactMessage').value = '';
+}
+
+function handleNewsletter() {
+  const email = document.getElementById('newsletterEmail').value;
+  if (!validateEmail(email)) { showNotif('⚠️', 'Enter a valid email.'); return; }
+  showNotif('✅', 'Subscribed! Welcome to HUDA updates.');
+  document.getElementById('newsletterEmail').value = '';
+}
+
+/* ============================================================
+   NOTIFICATION HELPER
+   ============================================================ */
+let notifTimer;
+function showNotif(icon, text) {
+  clearTimeout(notifTimer);
+  document.getElementById('notifIcon').textContent = icon;
+  document.getElementById('notifText').textContent = text;
+  const n = document.getElementById('notification');
+  n.classList.add('show');
+  notifTimer = setTimeout(() => n.classList.remove('show'), 4000);
+}
+
+/* ============================================================
+   STEP 18 — AOS INIT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  AOS.init({ duration: 600, easing: 'ease-out-cubic', once: true, offset: 80 });
+  renderCourses();
+  renderTestimonials();
+  renderVideos();
+  resetAutoTesti();
+  window.addEventListener('resize', () => { renderTestimonials(); goTesti(0); });
+});
+</script>
+</body>
+</html>
